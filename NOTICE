@@ -1,0 +1,10 @@
+Third-party notices
+
+1. `lean/CubeSectionIllumination/CauchyBinet.lean` (`cauchyBinet`)
+   - Upstream authors: The physlib / Lean-QuantumInfo contributors.
+   - Upstream source: `physlib` (`https://github.com/leanprover-community/physlib`,
+     `QuantumInfo/ForMathlib/Majorization.lean`), adapted via `AmoebaRonkin`.
+   - License: Apache License, Version 2.0 (full text in `licenses/Apache-2.0.txt`).
+   - Modifications: Updated for Lean 4.37.1 module mode (`module`, `public import`,
+     `@[expose] public section`) and integrated with the matrix determinant lemma
+     and projected determinantal basis sampling lemmas in `CauchyBinet.lean`.

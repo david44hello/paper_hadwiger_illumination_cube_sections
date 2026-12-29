@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CubeSectionIllumination.Paper.theorem_1_1",
+    "CubeSectionIllumination.Paper.proposition_1_4",
+    "CubeSectionIllumination.Paper.theorem_1_2",
+    "CubeSectionIllumination.Paper.theorem_1_3_general",
+    "CubeSectionIllumination.Paper.theorem_1_3_det"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
