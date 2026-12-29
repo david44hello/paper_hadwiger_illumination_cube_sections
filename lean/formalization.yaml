@@ -1,0 +1,139 @@
+version: v0.4
+project:
+  name: "All Cube Sections Within 15 Degrees of Every Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture (Theorems 1.1–1.3)"
+  description: >-
+    Unconditional Lean 4 formalization of all three main theorems (four
+    comparison statements) of *All Cube Sections Within 15 Degrees of Every
+    Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture*:
+    Theorem 1.1 (`theorem_1_1`), proving
+    that every affine section K = {x in [-1, 1]^n : W x = c} (1 <= r < n,
+    W W^T = I_r) meeting (-1, 1)^n with maximum Euclidean column norm
+    max_j norm(w_j) <= 13/50 satisfies the strict Hadwiger illumination bound
+    I(K) < 2^(n - r); Theorem 1.2 (`theorem_1_2`), proving I(K) < 2^(n - r)
+    for any cube section K (1 <= r < n, W W^T = I_r, meeting (-1, 1)^n,
+    without the 13/50 bound) and orthogonal projection P of rank r - t
+    (0 <= t < r) in each of the three Euclidean regimes (t <= r/9,
+    max_j norm(P w_j) <= 1/6), (t <= r/5, max_j norm(P w_j) <= 1/8), and
+    (t <= r/3, max_j norm(P w_j) <= 1/17); and Theorem 1.3
+    (`theorem_1_3_general` and `theorem_1_3_det`), establishing the unified
+    anisotropic spectral counting bounds (1.4) and (1.5) on I(K) / 2^n via the
+    weighted nested least-eigenvalue martingale rounding cost M, k-flip
+    zonotope-face repair, the geometric Gaussian product inequality, general
+    rank-l basis sampling, and projected determinantal basis sampling (b_j =
+    a_j): for l = r - t >= 1, positive weights theta_j, gamma_j > 0,
+    0 < z <= 1/3, and admissible Gaussian cosine moment bounds B_j, equation
+    (1.4) allows any probability law on l-subsets T with rank W_T = l, and
+    equation (1.5) uses projected determinantal sampling. Propositions 1.4, 1.5, and 6.1 (and supporting Lemmas 2.1, 3.1, 3.2,
+    and 4.1) are also proved unconditionally in the accompanying library
+    (`CubeSectionIllumination/`) outside this four-statement registry
+    comparison set.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52A37, 52B05, 52B11]
+sources:
+- title: "All Cube Sections Within 15 Degrees of Every Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25739972"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25739972
+  relationship: formalizes
+  note: "Version 1, December 29, 2026, DOI 10.5281/zenodo.25739973."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+related_formalizations:
+- id: "https://github.com/leanprover-community/physlib"
+  relationship: adapts
+  note: "Portions of the Cauchy-Binet proof in CubeSectionIllumination/CauchyBinet.lean adapt Apache-2.0 code from physlib (QuantumInfo/ForMathlib/Majorization.lean) via AmoebaRonkin."
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "All Cube Sections Within 15 Degrees of Every Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture (Theorems 1.1–1.3)"
+  abstract: >-
+    For every affine section K = {x in [-1, 1]^n : W x = c} of the signed
+    n-cube of codimension r (1 <= r < n, W W^T = I_r) meeting the open cube
+    (-1, 1)^n, without general-position, symmetry, or full-range hypotheses,
+    the Hadwiger illumination number satisfies I(K) < 2^(n - r) whenever the
+    maximum Euclidean column norm satisfies max_j norm(w_j) <= 13/50 (Theorem
+    1.1). Allowing an arbitrary t-dimensional exceptional normal subspace via
+    an orthogonal projection P of rank r - t (0 <= t < r) with Euclidean
+    delta = max_j norm(P w_j) and no 13/50 bound, I(K) < 2^(n - r) holds
+    whenever (t <= r/9, delta <= 1/6), (t <= r/5, delta <= 1/8), or (t <= r/3,
+    delta <= 1/17) (Theorem 1.2). Both results follow from the unified
+    anisotropic spectral counting inequalities (1.4) and (1.5) bounding I(K) / 2^n
+    via the nested least-eigenvalue martingale rounding cost M, k-flip
+    zonotope-face repair, the geometric Gaussian product inequality, and
+    disjoint basis and complement sampling specialized to projected
+    determinantal basis sampling (Theorem 1.3).
+status:
+  scope: >-
+    All three main theorems of the manuscript (Theorems 1.1, 1.2, and 1.3
+    equations (1.4) and (1.5)) are proved unconditionally in four comparison
+    statements from Mathlib using only Lean's three standard axioms.
+    Propositions 1.4, 1.5, and 6.1 (as well as supporting Lemmas 2.1, 3.1,
+    3.2, and 4.1) are also proved unconditionally in the accompanying library
+    (`CubeSectionIllumination/`) and left outside this four-statement registry
+    comparison set. No external literature result is assumed, no custom axiom
+    is declared, and no external computation is used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    All four compared theorem statements formalize the paper's real objects
+    directly on Mathlib v4.37.1 without external hypotheses. Three internal
+    proof details differ from the paper's prose: (1) Lemma 2.1 (weighted
+    rounding bound) in `CubeSectionIllumination/MartingaleRounding.lean` uses
+    a deterministic affine-potential argument rather than a randomized
+    martingale; (2) Lemma 3.2 (geometric Gaussian product inequality) in
+    `CubeSectionIllumination/GaussianProduct.lean` is proved via a monotone
+    transport map and change of variables rather than heat flow; and (3)
+    portions of the Cauchy-Binet proof in
+    `CubeSectionIllumination/CauchyBinet.lean` adapt Apache-2.0 code from
+    `physlib` via `AmoebaRonkin` (see `NOTICE`).
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CubeSectionIllumination.Paper
+  statements:
+  - source: "Theorem 1.1: for every affine section K = {x in [-1, 1]^n : W x = c} (1 <= r < n, W W^T = I_r) meeting (-1, 1)^n with maximum Euclidean column norm max_j norm(w_j) <= 13/50, I(K) < 2^(n - r)."
+    lean: CubeSectionIllumination.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2: for every affine section K = {x in [-1, 1]^n : W x = c} (1 <= r < n, W W^T = I_r) meeting (-1, 1)^n without the 13/50 bound, an orthogonal projection P in R^(r x r) of rank r - t (0 <= t < r), and Euclidean delta = max_j norm(P w_j), I(K) < 2^(n - r) whenever (t <= r/9, delta <= 1/6), (t <= r/5, delta <= 1/8), or (t <= r/3, delta <= 1/17)."
+    lean: CubeSectionIllumination.Paper.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, equation (1.4): for every affine section K = {x in [-1, 1]^n : W x = c} (1 <= r < n, W W^T = I_r) meeting (-1, 1)^n (with no size limit on t or the columns), orthogonal projection P = U^T U (U in R^(l x r), U U^T = I_l, l = r - t >= 1, 0 <= t < r), V = U W with squared Euclidean column norms a_j = norm(P w_j)^2, positive weights theta_j, gamma_j > 0, 0 < z <= 1/3, probability distribution mu supported on l-subsets F with rank W_F = l and marginals b_j, and cosine moment upper bounds B_j >= E[abs(cos(sqrt(a_j/theta_j) G))^(1/a_j)] for a_j > 0 (B_j = 1 when a_j = 0), proves the anisotropic spectral counting bound (1.4) on I(K) / 2^n."
+    lean: CubeSectionIllumination.Paper.theorem_1_3_general
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, equation (1.5): under the hypotheses of equation (1.4) without an external distribution mu, proves I(K) / 2^n <= masterDetBound V theta B t z (nestedRoundingCost R gamma) using projected determinantal basis sampling (b_j = a_j)."
+    lean: CubeSectionIllumination.Paper.theorem_1_3_det
+    module: RegistryChallenge
+    status: proved
