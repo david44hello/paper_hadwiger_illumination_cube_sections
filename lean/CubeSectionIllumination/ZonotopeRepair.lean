@@ -66,8 +66,10 @@ private theorem Vmk_zero_left (k : ℕ) : Vmk 0 k = 1 := by
   rw [Finset.sum_range_succ']
   simp
 
-/-- A coordinate `j` is nonconstant on `K` (equivalently on `ker W`) if there exists
-`v ∈ ker W` with `v j ≠ 0`. -/
+/-- A coordinate `j` is nonconstant on `ker W` if there exists `v ∈ ker W` (`W *ᵥ v = 0`)
+with `v j ≠ 0`. Under the open-cube intersection premise `(cubeSection W c ∩ openSignedCube n).Nonempty`,
+`vectorSpan_cubeSection` identifies `vectorSpan ℝ (cubeSection W c)` with `ker W`, so this
+characterizes nonconstancy of coordinate `j` on `cubeSection W c`. -/
 def IsNonconstantCoord {r n : ℕ} (W : Matrix (Fin r) (Fin n) ℝ) (j : Fin n) : Prop :=
   ∃ v : Fin n → ℝ, W *ᵥ v = 0 ∧ v j ≠ 0
 
@@ -87,13 +89,13 @@ noncomputable def flatComp {r n : ℕ} (W : Matrix (Fin r) (Fin n) ℝ) (L : Sub
     Finset (Fin n) :=
   Finset.univ.filter (fun j => col W j ∉ L)
 
-/-- A sign word `b : Fin n → Bool` is *exposed on flat `L`* if there exists `u : Fin r → ℝ`
-such that `∀ j ∈ flatCols W L, u ⬝ᵥ w_j = 0`,
-`∀ j ∈ flatComp W L, 0 < signOfBool b j * (u ⬝ᵥ w_j)`, and
-`W *ᵥ signOfBool b - ∑ j ∈ flatComp W L, signOfBool b j • col W j` lies in the positive
-cone (strictly positive linear combinations) of `{signOfBool b j • col W j : j ∈ flatCols W L}`
-spanning `L` (equivalently `W *ᵥ signOfBool b` lies in the relative interior of the exposed face
-with direction `L`). -/
+/-- A sign word `b : Fin n → Bool` satisfies `IsExposedOnFlat W L b` if:
+1. the flat columns `{col W j : j ∈ flatCols W L}` span `L`,
+2. there exists a separating vector `u : Fin r → ℝ` with `u ⬝ᵥ col W j = 0` for all
+   `j ∈ flatCols W L` and `0 < signOfBool b j * (u ⬝ᵥ col W j)` for all `j ∈ flatComp W L`, and
+3. every vector `y ∈ L` (including `0`) admits a strictly positive representation
+   `y = ∑ j ∈ flatCols W L, α j • (signOfBool b j • col W j)` with `α j > 0` for all
+   `j ∈ flatCols W L`. -/
 def IsExposedOnFlat {r n : ℕ} (W : Matrix (Fin r) (Fin n) ℝ)
     (L : Submodule ℝ (Fin r → ℝ)) (b : Fin n → Bool) : Prop :=
   Submodule.span ℝ (Set.image (col W) (flatCols W L : Set (Fin n))) = L ∧

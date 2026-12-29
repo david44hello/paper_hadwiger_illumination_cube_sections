@@ -182,7 +182,10 @@ theorem det_one_sub_vecMulVec {l : ℕ} (v : Fin l → ℝ) :
     _ = (M * U).det := (Matrix.det_mul M U).symm
     _ = 1 - euclidNormSq v := hdetMU
 
-/-- Projected determinantal basis distribution `μ(F) = (det V_F)^2` on `l`-element subsets `F`. -/
+/-- Nonnegative squared-minor weights `μ(F) = (det V_F)^2` on `l`-element subsets `F`
+(and `0` when `F.card ≠ l`). By `detSamplingPMF_nonneg` every weight is nonnegative, and
+under `V * Vᵀ = 1` the weights sum to `1` (`detSamplingPMF_sum`), forming the projected
+determinantal basis probability distribution. -/
 noncomputable def detSamplingPMF {l n : ℕ} (V : Matrix (Fin l) (Fin n) ℝ)
     (F : Finset (Fin n)) : ℝ :=
   if h : F.card = l then

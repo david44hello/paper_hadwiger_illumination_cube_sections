@@ -29,8 +29,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hadwig
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and repository documentation: Copyright (C) Dave Goel 2026–now, All rights reserved; third-party attributions and preserved Apache-2.0 terms appear in `NOTICE` and `licenses/Apache-2.0.txt`.
+- The paper (`paper/`), Lean 4 files (`lean/`), and repository documentation: Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
+- Third-party adapted code (`lean/CubeSectionIllumination/CauchyBinet.lean`, adapted from `physlib`): retains its upstream Apache-2.0 terms; see [`NOTICE`](NOTICE) and [`licenses/Apache-2.0.txt`](licenses/Apache-2.0.txt).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
@@ -39,6 +39,7 @@ Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic times
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 05:35:26 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982113** (`2026-12-29 05:42:52 UTC`)
 - **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (27 files: Lean 4 formalization) | RFC 3161 (DigiCert): `2026-12-29 09:03:34 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 09:03 UTC`)
+- **`lean_v1_r2`** — [`timestamps/lean_v1_r2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/blob/main/timestamps/lean_v1_r2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1_r2/SHA256SUMS.txt`](https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/blob/main/timestamps/lean_v1_r2/SHA256SUMS.txt) (27 files under `lean/`) | RFC 3161 (DigiCert): `2026-12-29 13:01:07 UTC` (verified) | Bitcoin (OpenTimestamps): submitted `2026-12-29 13:01 UTC` (pending confirmation)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

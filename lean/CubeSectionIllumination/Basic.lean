@@ -21,10 +21,15 @@ Provides the core geometric and analytical toolkit:
   `illuminationNumber`, and `IsParallelotope`,
 - Vertex sufficiency for polytopes (`illuminates_of_convexHull`, `illuminationNumber_cubeSection_le_of_vertices`),
 - Exact illumination number `2^d` for `signedCube d` and all parallelotopes,
-- Cube-section geometry: `cubeSection W c` is a convex compact polytope of affine dimension
-  `n - r` whose `vectorSpan` is `ker W` and whose `intrinsicInterior` is `cubeSection W c ∩ openSignedCube n`,
+- Cube-section geometry: when `cubeSection W c` is nonempty it is a convex compact polytope;
+  when `(cubeSection W c ∩ openSignedCube n).Nonempty`, its `vectorSpan` is `ker W` and its
+  `intrinsicInterior` is `cubeSection W c ∩ openSignedCube n`, and when also `W * Wᵀ = 1` its
+  `affineDim` is `n - r`,
 - Agreement theorems: `euclidNorm_eq_toLp_norm` and `stdGaussExpect_eq_gaussianReal`,
-- Non-vacuous compiled witnesses for all core definitions.
+- Two compiled matrix witnesses: `witness_parallelotope_r1_n2` (`r = 1, n = 2`,
+  `W = (1/√2, 1/√2)`, `W * Wᵀ = 1`, meeting `(-1, 1)^2`, `maxColNorm W = 1/√2`) and
+  `witness_theorem_1_1_regime` (`r = 1, n = 16`, `W = (1/4, ..., 1/4)`, `W * Wᵀ = 1`,
+  meeting `(-1, 1)^16`, `maxColNorm W ≤ 13/50`).
 -/
 
 open scoped BigOperators Matrix Classical
@@ -908,8 +913,10 @@ theorem cubeSection_eq_convexHull_extremePoints {r n : ℕ} (W : Matrix (Fin r) 
   rw [hclosed.closure_eq] at hkm
   exact hkm.symm
 
-/-- Vertex sufficiency for `cubeSection W c`: if a finite set of directions `V` illuminates
-every extreme point (vertex) of `K = cubeSection W c`, then `I(K) ≤ V.card`. -/
+/-- Vertex sufficiency for `cubeSection W c`: assuming `1 ≤ r < n`, orthonormal rows
+`W * Wᵀ = 1`, and `(cubeSection W c ∩ openSignedCube n).Nonempty`, if a finite set of
+directions `V` illuminates every extreme point (vertex) of `K = cubeSection W c`, then
+`I(K) ≤ V.card`. -/
 theorem illuminationNumber_cubeSection_le_of_vertices {r n : ℕ} (hr : 1 ≤ r) (hrn : r < n)
     (W : Matrix (Fin r) (Fin n) ℝ) (c : Fin r → ℝ)
     (hW : W * Wᵀ = 1) (hopen : (cubeSection W c ∩ openSignedCube n).Nonempty)
