@@ -1,0 +1,24 @@
+# All Cube Sections Within 15 Degrees of Every Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-29)  
+**Permanent record:** https://mathpreprints.org/TBWPP.PVWCV  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25739973  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25739972
+
+## Abstract
+
+Hadwiger's illumination conjecture asserts that the boundary of every $`d`$-dimensional convex body can be illuminated by at most $`2^d`$ directions, and that only parallelotopes need all $`2^d`$. We prove it for all sections of cubes, in every codimension, that make a small angle with every coordinate axis. Let $`K=\{x\in[-1,1]^n : Wx=c\}`$ be a $`d`$-dimensional section meeting the open cube, where $`W`$ has $`r=n-d\ge1`$ orthonormal rows and columns $`w_1,\dots,w_n\in\mathbb{R}^r`$. Then $`\|w_j\|`$ is the sine of the angle between the $`j`$th coordinate axis and the linear space $`\ker W`$ parallel to $`K`$. We prove that the illumination number satisfies $`I(K)<2^d`$ whenever $`\max_j\|w_j\|\le 13/50`$, which allows all angles up to $`15^\circ`$. No symmetry or general position is assumed. Large columns may be exempted along a subspace: if $`P`$ is an orthogonal projection of $`\mathbb{R}^r`$ of rank $`r-t`$, $`0\le t<r`$, and $`\delta=\max_j\|Pw_j\|`$, then $`I(K)<2^d`$ whenever $`(t\le r/9, \delta\le 1/6)`$, $`(t\le r/5, \delta\le 1/8)`$, or $`(t\le r/3, \delta\le 1/17)`$. If the closed ball of radius $`\sqrt{r}\,\max_j\|w_j\|`$ around $`c`$ lies in the interior of the zonotope $`W[-1,1]^n`$, the threshold $`13/50`$ improves to $`3/10`$. In contrast, every parallelotope section satisfies $`\max_j\|w_j\|\ge 1/\sqrt{2}`$, an angle of at least $`45^\circ`$, and this is sharp. The proof rounds the vertices of $`K`$ to cube vertices by a martingale, at a cost $`M`$ given by nested least eigenvalues, repairs at most $`k`$ signs on each zonotope face of codimension $`k`$, and counts the resulting cube vertices by a geometric Gaussian product inequality and random sampling of columns. An explicit example of codimension two shows that $`M`$ can succeed where, at the same parameters, the simpler cost given by the column lengths of linearly independent sets fails. The general case $`\max_j\|w_j\|>13/50`$, and with it the full conjecture, remains open.
+
+## Contents
+
+- `paper/hadwiger_illumination_cube_sections_v1.pdf`: the paper (v1, 12 pages).
+- `paper/hadwiger_illumination_cube_sections_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

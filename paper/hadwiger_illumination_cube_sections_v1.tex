@@ -1,0 +1,990 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={All Cube Sections Within 15 Degrees of Every Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Illumination of cube sections near all coordinate axes]{All Cube Sections Within 15 Degrees of Every Coordinate Axis Satisfy Hadwiger's (1957) Illumination Conjecture}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A20; Secondary 52C17, 52B11, 60G42}
+\keywords{Hadwiger illumination conjecture, illumination number, cube sections, zonotopes, martingale rounding, Brascamp--Lieb inequality, parallelotopes}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25739973}{December 29, 2026, 05:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TBWPP.PVWCV}{mathpreprints.org/TBWPP.PVWCV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Hadwiger's illumination conjecture asserts that the boundary of every
+$d$-dimensional convex body can be illuminated by at most $2^d$ directions,
+and that only parallelotopes need all $2^d$. We prove it for all sections of
+cubes, in every codimension, that make a small angle with every coordinate
+axis. Let $K=\{x\in[-1,1]^n : Wx=c\}$ be a $d$-dimensional section meeting the
+open cube, where $W$ has $r=n-d\ge1$ orthonormal rows and columns
+$w_1,\dots,w_n\in\mathbb{R}^r$. Then $\|w_j\|$ is the sine of the angle between
+the $j$th coordinate axis and the linear space $\ker W$ parallel to $K$. We
+prove that the illumination number satisfies $I(K)<2^d$ whenever
+$\max_j\|w_j\|\le 13/50$, which allows all angles up to $15^\circ$. No
+symmetry or general position is assumed. Large columns may be exempted along
+a subspace: if $P$ is an orthogonal projection of $\mathbb{R}^r$ of rank
+$r-t$, $0\le t<r$, and $\delta=\max_j\|Pw_j\|$, then $I(K)<2^d$ whenever $(t\le r/9,\ \delta\le 1/6)$,
+$(t\le r/5,\ \delta\le 1/8)$, or $(t\le r/3,\ \delta\le 1/17)$. If the closed
+ball of radius $\sqrt{r}\,\max_j\|w_j\|$ around $c$ lies in the interior of
+the zonotope $W[-1,1]^n$, the threshold $13/50$ improves to $3/10$. In
+contrast, every parallelotope section satisfies $\max_j\|w_j\|\ge 1/\sqrt{2}$,
+an angle of at least $45^\circ$, and this is sharp. The proof rounds the
+vertices of $K$ to cube vertices by a martingale, at a cost $M$ given by
+nested least eigenvalues, repairs at most $k$ signs on each zonotope face of
+codimension $k$, and counts the resulting cube vertices by a geometric
+Gaussian product inequality and random sampling of columns. An explicit
+example of codimension two shows that $M$ can succeed where, at the same
+parameters, the simpler cost given by the column lengths of linearly
+independent sets fails. The general case $\max_j\|w_j\|>13/50$, and with it
+the full conjecture, remains open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TBWPP.PVWCV}{mathpreprints.org/TBWPP.PVWCV} and \href{https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 05:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25739973}{doi:10.5281/zenodo.25739973} (latest \href{https://doi.org/10.5281/zenodo.25739972}{25739972}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hadwiger_illumination_cube_sections/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and main results}\label{sec:intro}
+
+For a compact convex body $K$ of dimension $d\ge 1$ in an affine space,
+a nonzero direction $v$ parallel to the affine hull of $K$
+\emph{illuminates} a point $x$ of the relative boundary $\partial K$ if
+$x+\varepsilon v$ lies in the relative interior of $K$ for some
+$\varepsilon>0$. The \emph{illumination number} $I(K)$ is the least
+number of directions illuminating every point of $\partial K$. The
+conjecture of Hadwiger \cite{H}, Gohberg and Markus \cite{GM}, and
+Boltyanski \cite{Bo} asserts that $I(K)\le 2^d$, with equality if and only
+if $K$ is a $d$-dimensional parallelotope; equivalently, $K$ is covered by
+at most $2^d$ smaller homothetic copies of itself, with the same case of
+equality. Levi \cite{L} settled dimension
+two, and Aiger, Har-Peled and \v{Z}u\v{z}i\'c \cite{AHZ} proved the upper
+bound $8$ in dimension three. In general dimension, Gorodzha \cite{Go} proved
+the sharp bound $2^d$ and its equality characterization for fractional
+illumination, Korsky \cite{Ko} obtained $I(K)\le Cd\,2^d$ for an absolute
+constant $C$, and Ivanov \cite{Iv} proved the conjecture for primitive
+polytopes, those that become unbounded when any one of their defining
+halfspaces is omitted. The general conjecture remains open.
+
+We study $d$-dimensional sections of the signed $n$-cube $[-1,1]^n$ by
+an affine subspace of arbitrary codimension $r=n-d$ ($1\le r<n$),
+\[
+ K=\{x\in[-1,1]^n : Wx=c\},
+\]
+where $W\in\mathbb{R}^{r\times n}$ has orthonormal rows ($WW^{\mathsf T}=I_r$)
+and $K$ meets the open cube $(-1,1)^n$. Meeting $(-1,1)^n$ ensures that
+$K$ has affine dimension $d=n-r$ and excludes boundary-fixed coordinates,
+while still allowing constant coordinates with values in $(-1,1)$ (those with
+$\|w_j\|=1$) and zero columns. The columns $w_1,\dots,w_n\in\mathbb{R}^r$
+of $W$ are the orthogonal projections of the standard basis vectors
+$e_1,\dots,e_n$ onto the $r$-dimensional normal space $\operatorname{row}(W)$,
+expressed in an orthonormal basis, so $\sum_{j=1}^n w_j w_j^{\mathsf T}=I_r$.
+Throughout, all norms are Euclidean. We impose no general-position or
+symmetry condition on $W$ or $c$, and we do not require that a coordinate
+$x_j$ takes all values in $[-1,1]$ on $K$. Notice that any
+$d$-polytope whose facets belong to at most $d+r$ distinct unoriented
+normal directions (whether or not every opposite supporting hyperplane
+is itself a facet) is affinely equivalent to such a section of
+$[-1,1]^{d+r}$ after normalizing each pair of parallel supporting
+hyperplanes to $[-1,1]$; if there are fewer than $d+r$ normal directions,
+the unused coordinates are constants in $(-1,1)$.
+
+Conversely, such a section $K$ has at most $r$ facet directions beyond the
+$d$ directions of a parallelotope. The companion paper \cite{G} proves
+the conjecture for all polytopes with at most $d+2$ facet directions, that is,
+for $r\le 2$ without any condition on the columns $w_j$, and for several
+classes with more facet directions. Here the codimension is arbitrary, and
+the condition is on the lengths of the columns. These lengths are angles:
+since $\|w_j\|$ is the length of the orthogonal projection of $e_j$ onto
+$\operatorname{row}(W)=(\ker W)^{\perp}$, it is the sine of the angle between
+the $j$th coordinate axis and the linear space $\ker W$ parallel to $K$. Our
+first theorem covers all sections for which these $n$ angles are at most
+$15^\circ$, because $\sin 15^\circ<0.2589<13/50$. Since
+$\sum_{j=1}^n\|w_j\|^2=r$, its hypothesis forces $n\ge(2500/169)\,r$, so these
+sections have dimension $d>13.7\,r$.
+
+\begin{theorem}[Uniform projection threshold]\label{thm:uniform}
+If $\max_{1\le j\le n}\|w_j\|\le 13/50$, then $I(K)<2^d$.
+\end{theorem}
+
+\begin{theorem}[Exceptional normal subspaces]\label{thm:exceptional}
+Let $P$ be an orthogonal projection in $\mathbb{R}^r$ of rank $l=r-t$
+with $0\le t<r$, and put $\delta=\max_{1\le j\le n}\|Pw_j\|$. Then
+$I(K)<2^d$ in each of the following regimes:
+\begin{enumerate}
+\item $t\le r/9$ and $\delta\le 1/6$;
+\item $t\le r/5$ and $\delta\le 1/8$;
+\item $t\le r/3$ and $\delta\le 1/17$.
+\end{enumerate}
+\end{theorem}
+
+Both theorems are consequences of a general anisotropic bound that also
+exploits spectral structure among nearly dependent columns. Fix any
+orthogonal projection $P$ in $\mathbb{R}^r$ of rank $l=r-t\ge 1$
+($0\le t<r$), without the size restrictions on $t$ or $\delta$ in
+Theorem~\ref{thm:exceptional}. Let $V\in\mathbb{R}^{l\times n}$
+represent $PW$ in orthonormal coordinates on $\operatorname{im}(P)$,
+with columns $v_j$ and squared lengths $a_j=\|v_j\|^2=\|Pw_j\|^2$
+($\sum_{j=1}^n v_j v_j^{\mathsf T}=I_l$, $\sum_{j=1}^n a_j=l$). Choose
+positive column weights $\theta_j>0$ and $\gamma_j>0$, and define
+\[
+ Q=\sum_{j=1}^n \theta_j v_j v_j^{\mathsf T}\in\mathbb{R}^{l\times l},
+ \qquad
+ R=Q^{-1/2}V\in\mathbb{R}^{l\times n},
+\]
+writing $R_j$ for the $j$-th column of $R$, and $R_F$, $V_F$, $W_F$ for
+the submatrices of columns indexed by $F\subseteq[n]=\{1,\dots,n\}$.
+Because $\sum v_j v_j^{\mathsf T}=I_l$ and $\min_j\theta_j>0$, the
+matrix $Q$ is symmetric positive definite and $R$ has rank $l$. For each
+nonempty subset $F\subseteq[n]$, define
+\begin{equation}\label{eq:lambda}
+ \lambda(F)
+ =\min\left\{
+   \frac{\|Ru\|^2}{\sum_{j\in F}\gamma_j u_j^2}
+   : u\in\mathbb{R}^n\setminus\{0\},\ \operatorname{supp}(u)\subseteq F
+ \right\},
+\end{equation}
+which is the least eigenvalue of the Gram matrix of the vectors
+$R_j/\sqrt{\gamma_j}$ ($j\in F$). Define the \emph{nested rounding cost}
+\begin{equation}\label{eq:Mdef}
+ M=\max_{(j_1,\dots,j_l)}\sum_{i=1}^l \gamma_{j_i}\,\lambda(\{j_1,\dots,j_i\}),
+\end{equation}
+where the maximum runs over all ordered bases $(j_1,\dots,j_l)$ of
+column indices of $R$ (i.e., $l$-tuples of distinct indices with
+$\operatorname{rank} R_{\{j_1,\dots,j_l\}}=l$). Testing $u=e_{j_i}$
+in~\eqref{eq:lambda} yields
+$\gamma_{j_i}\lambda(\{j_1,\dots,j_i\})\le\|R_{j_i}\|^2$, so $M$ is at most the
+\emph{independent-set cost} $M_{\mathrm{ind}}$:
+\begin{equation}\label{eq:Mindep}
+ M\le M_{\mathrm{ind}}:=\max\Bigl\{\sum_{j\in F}\|R_j\|^2
+   : F\subseteq[n],\ \operatorname{rank} R_F=|F|\Bigr\}.
+\end{equation}
+When $\theta_j=\sigma^2$ for all $j$, $Q=\sigma^2 I_l$ and
+$M_{\mathrm{ind}}=\sigma^{-2}M_{\mathrm{proj}}\le \sigma^{-2}l\delta^2$,
+where $M_{\mathrm{proj}}=\max\{\sum_{j\in F}a_j : F\subseteq[n],\ \operatorname{rank} V_F=|F|\}$.
+
+\begin{theorem}[Anisotropic spectral counting bound]\label{thm:master}
+Let $0<z\le 1/3$, $q=z^2$, and $C_z=(1+z)/(2(1-z))\le 1$. Let
+$T\subseteq[n]$ be a random subset of size $l=r-t$ whose column
+submatrix $W_T$ has rank $l$ almost surely, with marginal inclusion
+probabilities $b_j=\Pr(j\in T)$. For each $j$ with $a_j>0$, choose any
+upper bound
+\[
+ B_j\ge \mathbb{E}\bigl|\cos(\sqrt{a_j/\theta_j}\,G)\bigr|^{1/a_j},
+\]
+where $G\sim\mathcal{N}(0,1)$, and set $B_j=1$ when $a_j=0$ (so
+$B_j^0=1$). Then
+\begin{equation}\label{eq:master-general}
+ \frac{I(K)}{2^n}
+ \le \exp\!\left(\frac{M}{2}\right) q^{-t}\sqrt{\det Q}
+ \left(\prod_{a_j>0}\theta_j^{-a_j/2}\right)
+ \prod_{b_j>0}\left(B_j^{a_j/b_j}+\frac{(1-q)C_z^{1/b_j}}{q}\right)^{b_j}
+ \prod_{b_j=0}\max\bigl(B_j^{a_j},C_z\bigr).
+\end{equation}
+In particular, choosing an $l$-element subset $T$ with probability
+$(\det V_T)^2$, for which $b_j=a_j$, and setting
+$E_j=(1-q)C_z^{1/a_j}/q$ for $a_j>0$, we have
+\begin{equation}\label{eq:master-det}
+ \frac{I(K)}{2^n}
+ \le \exp\!\left(\frac{M}{2}\right) q^{-t}\sqrt{\det Q}
+ \prod_{a_j>0}\left(\frac{B_j+E_j}{\sqrt{\theta_j}}\right)^{a_j}.
+\end{equation}
+\end{theorem}
+
+Because $I(K)/2^d=2^r\cdot I(K)/2^n$, the condition $I(K)<2^d$ holds
+whenever the right-hand side of~\eqref{eq:master-general}
+or~\eqref{eq:master-det} is strictly less than $2^{-r}$. In
+Section~\ref{sec:example} we construct an explicit codimension-two
+perturbation family where~\eqref{eq:master-det} with the nested cost $M$
+proves $I(K)<2^d$, while replacing $M$ by $M_{\mathrm{ind}}$ at the same
+parameters yields a bound strictly above $2^{-r}$.
+
+The proof rounds each vertex of $K$ to a sign word $s\in\{-1,1\}^n$, a
+vertex of the cube. When $Ws$ always lies in the interior of the zonotope
+$Z=W[-1,1]^n$, no sign has to be changed afterwards,
+and this raises the uniform threshold to $3/10$:
+
+\begin{proposition}[Inner-ball sharpening]\label{prop:ball}
+Let $\delta=\max_{1\le j\le n}\|w_j\|$. Suppose $\delta\le 3/10$ and
+the closed ball of radius $\sqrt{r}\,\delta$ around $c$ is contained in
+$\operatorname{int}(W[-1,1]^n)$. Then $I(K)<2^d$. The ball condition holds in
+particular whenever $\|c\|+\sqrt{r}\,\delta<1/\delta$.
+\end{proposition}
+
+For central sections ($c=0$), the sufficient condition
+$\sqrt{r}\,\delta<1/\delta$ holds whenever $r<1/\delta^4$; at
+$\delta=3/10$ this covers all codimensions $r\le 123$.
+
+Finally, we record a sharp lower bound on the maximum axis projection
+of any parallelotope section of positive codimension:
+
+\begin{proposition}[Parallelotope sharpness at $1/\sqrt{2}$]\label{prop:sharp}
+If $K=\{x\in[-1,1]^n : Wx=c\}$ ($WW^{\mathsf T}=I_r$, $1\le r<n$,
+meeting $(-1,1)^n$) is a $d$-dimensional parallelotope, then
+$\max_{1\le j\le n}\|w_j\|\ge 1/\sqrt{2}$. Equality holds for
+every $n\ge 2r$ with $K=\{x\in[-1,1]^n : x_{2i-1}+x_{2i}=0\text{ for }1\le i\le r\}$,
+which is affinely equivalent to $[-1,1]^{n-r}$ and satisfies $I(K)=2^d$.
+\end{proposition}
+
+\begin{proof}
+Write the $d$-dimensional parallelotope $K$ in the form
+$K=x_0+\sum_{k=1}^d[-1,1]u_k$, where $u_1,\dots,u_d$ is a basis of
+$\ker W$. Since $K\subseteq[-1,1]^n$, each coordinate $j\in[n]$ has
+half-width
+\begin{equation}\label{eq:halfwidth}
+ \sum_{k=1}^d |(u_k)_j|\le 1.
+\end{equation}
+For each $k\in\{1,\dots,d\}$, let
+\[
+ S_k=\{j\in[n] : (u_k)_j\ne 0\text{ and }(u_m)_j=0\text{ for all }m\ne k\}.
+\]
+The sets $S_1,\dots,S_d$ are pairwise disjoint. Each facet
+$F_k^+=x_0+u_k+\sum_{m\ne k}[-1,1]u_m$ of $K=H\cap[-1,1]^n$ (where
+$H=\{x:Wx=c\}$) is supported by at least one cube facet $x_j=\pm 1$, so
+$x_j$ is constant on $F_k^+$ and nonconstant on $K$; hence $j\in S_k$,
+and every $S_k$ is nonempty.
+
+Let $P_{\ker}=I_n-W^{\mathsf T}W$ be the orthogonal projection onto
+$\ker W$, so $\|w_j\|^2=1-\|P_{\ker}e_j\|^2$.
+
+\emph{Case 1: $|S_k|\ge 2$ for some $k$.}
+Let $E=\mathbb{R}^{S_k}\subseteq\mathbb{R}^n$ and let $\bar u_k\in E$ be the
+restriction of $u_k$ to $S_k$. Every $y\in E$ orthogonal to $\bar u_k$
+satisfies $\langle y,u_m\rangle=0$ for all $m=1,\dots,d$, hence
+$y\in(\ker W)^{\perp}$ and $P_{\ker}y=0$. Thus the positive semidefinite
+contraction $\Pi_E P_{\ker}\Pi_E$ on $E$, where $\Pi_E$ is the orthogonal
+projection onto $E$, has rank at most one, so
+\[
+ \sum_{j\in S_k}\|P_{\ker}e_j\|^2=\operatorname{tr}(\Pi_E P_{\ker}\Pi_E)\le 1.
+\]
+Hence $\min_{j\in S_k}\|P_{\ker}e_j\|^2\le 1/|S_k|\le 1/2$, giving
+$\max_{j\in S_k}\|w_j\|^2\ge 1/2$.
+
+\emph{Case 2: $|S_k|=1$ for every $k=1,\dots,d$.}
+Relabeling coordinates so that $S_k=\{k\}$ for $1\le k\le d$, the single
+coordinate $x_k$ must support both opposite facets $F_k^+$ and $F_k^-$,
+so its half-width on $K$ is $1$; hence $|(u_k)_k|=1$. Replacing $u_k$ by
+$-u_k$ if needed, we have $(u_k)_k=1$ and $(u_k)_m=0$ for all $m\ne k$ in
+$\{1,\dots,d\}$.
+Since $n-d=r\ge 1$, choose any $j\in[n]\setminus\{1,\dots,d\}$ and put
+$\eta_k=(u_k)_j$. The vector $z=e_j-\sum_{k=1}^d \eta_k e_k$ satisfies
+$\langle z,u_m\rangle=\eta_m-\eta_m=0$ for every $m=1,\dots,d$, so
+$z\in(\ker W)^{\perp}=\operatorname{row}(W)$. By~\eqref{eq:halfwidth},
+$\sum_{k=1}^d \eta_k^2\le (\sum_{k=1}^d |\eta_k|)^2\le 1$, and therefore
+\[
+ \|w_j\|^2=\|(I_n-P_{\ker})e_j\|^2
+ \ge\frac{\langle e_j,z\rangle^2}{\|z\|^2}
+ =\frac{1}{1+\sum_{k=1}^d \eta_k^2}\ge\frac{1}{2}.
+\]
+In both cases $\max_j\|w_j\|\ge 1/\sqrt{2}$. For the equality example,
+the $r$ orthonormal rows $(e_{2i-1}+e_{2i})/\sqrt{2}$ give $\|w_j\|=1/\sqrt{2}$
+for $j\le 2r$ and $\|w_j\|=0$ for $j>2r$.
+\end{proof}
+
+\section{Nested least-eigenvalue martingale rounding}
+
+We first prove the rounding bound in the anisotropic metric $Q^{-1}$.
+
+\begin{lemma}[Weighted martingale rounding]\label{lem:rounding}
+Let $R\in\mathbb{R}^{l\times n}$ have rank $l\ge 1$, let $\gamma_j>0$,
+and define $\lambda(F)$ and $M$ by~\eqref{eq:lambda}--\eqref{eq:Mdef}.
+Then for every $x\in[-1,1]^n$ there exists a sign word $s\in\{-1,1\}^n$
+agreeing with $x$ on every coordinate with $|x_j|=1$ and satisfying
+\begin{equation}\label{eq:round}
+ \|R(s-x)\|^2\le M.
+\end{equation}
+Moreover, $M$ equals the maximum of
+$\sum_{i=1}^n \gamma_{j_i}\lambda(\{j_1,\dots,j_i\})$ over all
+permutations $(j_1,\dots,j_n)$ of $[n]$; in particular, for fixed
+$\gamma_j>0$, $M$ depends continuously on $R$.
+\end{lemma}
+
+\begin{proof}
+Note that $\lambda(F)\ge 0$, $\lambda(F)=0$ if and only if
+$\operatorname{rank} R_F<|F|$, and $\lambda(F')\ge\lambda(F)$ whenever
+$\emptyset\ne F'\subseteq F$.
+
+Start at $x(1)=x$. At step $i\ge 1$, let $F_i=\{j\in[n] : |x(i)_j|<1\}$.
+If $F_i=\emptyset$, stop. Otherwise pick a nonzero vector $u$ supported
+on $F_i$ attaining the minimum in~\eqref{eq:lambda}, the same $u$ whenever
+$F_i$ is the same set, so
+$\|Ru\|^2=\lambda_i\sum_{j\in F_i}\gamma_j u_j^2$ where
+$\lambda_i=\lambda(F_i)$. Since $x(i)_j\in(-1,1)$ for all $j\in F_i$ and
+$u\ne 0$ is supported on $F_i$, the feasible parameters
+$\{\alpha\in\mathbb{R} : x(i)+\alpha u\in[-1,1]^n\}$ form a closed
+bounded interval $[\alpha_-,\alpha_+]$ with $\alpha_-<0<\alpha_+$, and
+each endpoint $x(i)+\alpha_{\pm}u$ freezes at least one coordinate in
+$F_i$ while keeping all previously frozen coordinates fixed. Set
+$x(i+1)=x(i)+\Delta_i$, where $\Delta_i=\alpha_+ u$ with probability
+$-\alpha_-/(\alpha_+-\alpha_-)$ and $\Delta_i=\alpha_- u$ with
+probability $\alpha_+/(\alpha_+-\alpha_-)$, conditionally independent
+of the past given $x(i)$. Each step strictly shrinks $F_i$, so the
+process terminates in $T\le n$ steps at a random word $s=x(T+1)\in\{-1,1\}^n$
+agreeing with $x$ on all initially frozen entries. We put $\Delta_i=0$ for
+$i>T$ and let $\mathcal{F}_i$ be the $\sigma$-algebra generated by the first $i$
+steps, so that all sums below run over at most $n$ steps.
+
+Because $\mathbb{E}[\Delta_i\mid\mathcal{F}_{i-1}]=0$, the vector
+martingale increments $R\Delta_i$ are orthogonal in expectation across
+distinct steps, so
+\[
+ \mathbb{E}\|R(s-x)\|^2=\mathbb{E}\sum_{i=1}^T\|R\Delta_i\|^2.
+\]
+Define the potential $U_i=\sum_{j=1}^n\gamma_j(1-x(i)_j^2)$ and
+$\Gamma(F)=\sum_{j\in F}\gamma_j$ (with $\Gamma(\emptyset)=0$). Since
+$U_i-U_{i+1}=\sum_j\gamma_j(2x(i)_j\Delta_{ij}+\Delta_{ij}^2)$ and
+$\mathbb{E}[\Delta_{ij}\mid\mathcal{F}_{i-1}]=0$, we have
+\[
+ \mathbb{E}\bigl[\|R\Delta_i\|^2\mid\mathcal{F}_{i-1}\bigr]
+ =\lambda_i\,\mathbb{E}\Bigl[\sum_j\gamma_j\Delta_{ij}^2\;\Big|\;\mathcal{F}_{i-1}\Bigr]
+ =\lambda_i\,\mathbb{E}[U_i-U_{i+1}\mid\mathcal{F}_{i-1}].
+\]
+This holds on the event $i\le T$, which is determined by the first $i-1$
+steps; for $i>T$ the increments are $0$. Summing over $i$ gives
+$\mathbb{E}\|R(s-x)\|^2=\mathbb{E}\sum_{i=1}^T\lambda_i(U_i-U_{i+1})$.
+On each realized path, $U_{T+1}=0$ and $F_{T+1}=\emptyset$. Putting
+$\lambda_0=0$, we have $0=\lambda_0\le\lambda_1\le\dots\le\lambda_T$ and
+$U_i\le\Gamma(F_i)$ for all $i$. Summation by parts pathwise yields
+\[
+ \sum_{i=1}^T\lambda_i(U_i-U_{i+1})
+ =\sum_{i=1}^T(\lambda_i-\lambda_{i-1})U_i
+ \le\sum_{i=1}^T(\lambda_i-\lambda_{i-1})\Gamma(F_i)
+ =\sum_{i=1}^T\lambda(F_i)\,\Gamma(F_i\setminus F_{i+1}).
+\]
+If a step freezes several indices $F_i\setminus F_{i+1}=\{h_1,\dots,h_m\}$,
+monotone growth of $\lambda$ under subset shrinkage gives
+$\lambda(F_i)\Gamma(F_i\setminus F_{i+1})\le\sum_{p=1}^m\gamma_{h_p}\lambda(F_i\setminus\{h_1,\dots,h_{p-1}\})$.
+Listing the elements of $F_1$ in reverse order of this one-by-one
+removal as $k_1,\dots,k_{|F_1|}$, the pathwise sum is bounded by
+$\sum_{p=1}^{|F_1|}\gamma_{k_p}\lambda(\{k_1,\dots,k_p\})$. Every
+summand beyond the largest prefix $m$ with
+$\operatorname{rank} R_{\{k_1,\dots,k_m\}}=m$ vanishes. Extending
+$\{k_1,\dots,k_m\}$ to an ordered basis of columns of $R$ adds only
+nonnegative terms and shows that the pathwise sum is at most $M$
+(trivially $0\le M$ if $F_1=\emptyset$). Choosing an outcome $s$ with
+$\|R(s-x)\|^2\le\mathbb{E}\|R(s-x)\|^2\le M$ proves~\eqref{eq:round}.
+
+For the permutation identity, extending any ordered basis to a
+permutation of $[n]$ adds only zero terms after position $l$; conversely,
+any permutation's nonzero terms form a linearly independent prefix that
+extends to an ordered basis with at least as large a sum. Each Gram
+matrix least eigenvalue $\lambda(F)$ is continuous in $R$, so the finite
+maximum over permutations is continuous.
+\end{proof}
+
+\section{Zonotope-face repair and geometric Gaussian product bound}
+
+\begin{lemma}[$k$-flip zonotope-face repair]\label{lem:repair}
+Let $x$ be a vertex of $K=\{y\in[-1,1]^n : Wy=c\}$ and let
+$s\in\{-1,1\}^n$ agree with $x$ on every coordinate with $|x_j|=1$.
+Let $Z_s$ be the minimal face of the zonotope $Z=W[-1,1]^n$ containing
+$Ws$, let $u\in\mathbb{R}^r$ expose $Z_s$ (with $u=0$ if $Ws\in\operatorname{int}(Z)$),
+and set
+\[
+ S=\{j\in[n] : u\cdot w_j\ne 0\},\qquad
+ D=[n]\setminus S,\qquad
+ L=\operatorname{span}\{w_j : j\in D\},\qquad
+ k=r-\dim L.
+\]
+Then:
+\begin{enumerate}
+\item $D=\{j\in[n] : w_j\in L\}$ and $S=\{j\in[n] : w_j\notin L\}$, so
+$S$ and $k$ are uniquely determined by the subspace $L$;
+\item for fixed $L$ and $m=|S|$, the number of possible restrictions
+$s|_S$ is at most $\nu(m,k):=\sum_{i=0}^k\binom{m}{i}$;
+\item there exists a repaired word $s'\in\{-1,1\}^n$ agreeing with $s$
+on $D$, differing from $s$ in at most $k$ coordinates of $S$ (with
+$s'=s$ when $k=0$), agreeing with $x$ on every coordinate with $|x_j|=1$,
+and admitting a direction $\xi\in\ker W$ with $s'_j \xi_j<0$ for every
+nonconstant coordinate $j$, that is, for every $j$ such that $x_j$ is not
+constant on $K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Maximizing $u\cdot Wz=\sum_j z_j(u\cdot w_j)$ over $z\in[-1,1]^n$ fixes
+$z_j=\operatorname{sgn}(u\cdot w_j)$ on $S$ and leaves $z_j\in[-1,1]$
+free on $D$. Thus $Z_s=\sum_{j\in S}s_j w_j+W_D[-1,1]^D$, and
+minimality of $Z_s$ means that $\sum_{j\in D}s_j w_j$ lies in the
+relative interior of $W_D[-1,1]^D$ inside $L$. In particular $u\in L^{\perp}$,
+so $w_j\in L$ implies $u\cdot w_j=0$ and hence $j\in D$; the converse is
+immediate, proving~(1). Moreover, the signed vectors $\{s_j w_j : j\in D\}$
+positively span $L$: if a nonzero vector $h\in L$ satisfied
+$h\cdot(s_j w_j)\ge 0$ for all $j\in D$, then $h$ would maximize over
+$W_D[-1,1]^D$ at the relative interior point $\sum_{j\in D}s_j w_j$,
+forcing $h\perp L$, a contradiction. Consequently, every $h\in L$ is a
+\emph{strictly} positive linear combination of $\{s_j w_j : j\in D\}$: write
+$h-\sum_{j\in D}s_j w_j=\sum_{j\in D}\kappa_j s_j w_j$ with $\kappa_j\ge 0$, and
+add $1$ to every coefficient.
+
+For~(2), if $k=0$ then $S=\emptyset$ and $\nu(0,0)=1$. For $k\ge 1$,
+each restriction $s|_S$ is the vector of strict signs of the $m$
+homogeneous linear forms $h\mapsto h\cdot w_j$ ($j\in S$) on the
+$k$-dimensional space $L^{\perp}$. The number of open regions cut out by
+$m$ central hyperplanes in $\mathbb{R}^k$ is at most $\nu(m,k)$ (in fact
+at most $2\sum_{i=0}^{k-1}\binom{m-1}{i}$): each added hyperplane
+divides at most as many regions as the number of regions induced on that
+hyperplane by the preceding ones, giving the bound by induction and
+Pascal's identity.
+
+For~(3), choose $y^{\circ}\in K\cap(-1,1)^n$ and set $\xi^{\circ}=y^{\circ}-x\in\ker W$.
+Let $F=\{j\in[n] : |x_j|<1\}$ be the fractional coordinates of $x$. For
+every frozen coordinate $j\notin F$, we have $s_j=x_j$ and
+$\alpha_j:=-s_j \xi^{\circ}_j=1-x_j y^{\circ}_j>0$. Since
+$\sum_{j=1}^n \xi^{\circ}_j w_j=0$, projecting orthogonally onto $L^{\perp}$
+(writing $\tilde{w}_j=\Pi_{L^{\perp}}w_j$) gives
+\[
+ \sum_{j\in S\setminus F}\alpha_j(s_j\tilde{w}_j)
+ +\sum_{j\in S\cap F}(-s_j \xi^{\circ}_j)(s_j\tilde{w}_j)=0.
+\]
+Choose a basis $B\subseteq S\cap F$ of
+$\operatorname{span}\{\tilde{w}_j : j\in S\cap F\}\subseteq L^{\perp}$,
+so $|B|\le k$ (with $B=\emptyset$ when $k=0$, since $S=\emptyset$).
+Assign coefficient $\alpha_j=1$ to every $j\in(S\cap F)\setminus B$.
+Because $\sum_{j\in S\setminus F}\alpha_j s_j\tilde{w}_j$ already lies
+in $\operatorname{span}\{\tilde{w}_j : j\in S\cap F\}=\operatorname{span}\{\tilde{w}_j : j\in B\}$,
+there exist unique coefficients $\alpha_j\in\mathbb{R}$ ($j\in B$) such
+that $\sum_{j\in S}\alpha_j(s_j\tilde{w}_j)=0$. Note that every constant
+coordinate $j$ (where $e_j\in\operatorname{row}(W)$) has $\|w_j\|=1$ and
+$w_j\perp w_i$ for all $i\ne j$, so $j\in S\cap F$ (as $|x_j|=|y^{\circ}_j|<1$
+and $w_j$ splits orthogonally off the zonotope); in particular $j\in B$
+since $\tilde{w}_j=w_j\ne 0$ is orthogonal to all other $\tilde{w}_i$, and
+its solved coefficient $\alpha_j$ is necessarily $0$.
+
+The vector $\sum_{j\in S}\alpha_j s_j w_j$ lies in $L$, so we may choose
+strictly positive coefficients $\alpha_j>0$ ($j\in D$) with
+$\sum_{j\in D}\alpha_j s_j w_j=-\sum_{j\in S}\alpha_j s_j w_j$. Setting
+$\xi_j=-\alpha_j s_j$ gives $\xi\in\ker W$ with $s_j \xi_j=-\alpha_j<0$ for
+every $j\notin B$. Since a nonconstant coordinate is not identically zero
+on $\ker W$, a sufficiently small perturbation of $\xi$ inside $\ker W$
+makes $\xi_j\ne 0$ for every nonconstant $j$ while preserving all strict
+signs $s_j \xi_j<0$ for $j\notin B$. Define $s'_j=-\operatorname{sgn}(\xi_j)$
+for nonconstant $j$ and $s'_j=s_j$ for constant $j$. Then $s'$ differs from
+$s$ only on $B\subseteq S\cap F$ (at most $k$ coordinates, hence $s'=s$
+when $k=0$), agrees with $x$ on all frozen coordinates $j\notin F$, and
+satisfies $s'_j \xi_j<0$ for every nonconstant $j$.
+\end{proof}
+
+We next prove a Gaussian product inequality. It is a form of the geometric
+Brascamp--Lieb inequality of Brascamp and Lieb \cite{BL} and Ball \cite{Ba}, and
+the monotonicity of such products along the heat flow is due to Carlen, Lieb and
+Loss \cite{CLL} and Bennett, Carbery, Christ and Tao \cite{BCCT}. We include a
+short self-contained proof.
+
+\begin{lemma}[Geometric Gaussian product inequality]\label{lem:bl}
+Let $u_1,\dots,u_m\in\mathbb{R}^l$ be unit vectors and $a_1,\dots,a_m>0$
+satisfy $\sum_{j=1}^m a_j u_j u_j^{\mathsf T}=I_l$. Let
+$f_1,\dots,f_m:\mathbb{R}\to[0,\infty)$ be bounded continuous functions,
+and let $G_l\sim\mathcal{N}(0,I_l)$ and $G\sim\mathcal{N}(0,1)$. Then
+\begin{equation}\label{eq:bl}
+ \mathbb{E}\prod_{j=1}^m f_j(u_j\cdot G_l)^{a_j}
+ \le \prod_{j=1}^m \bigl(\mathbb{E} f_j(G)\bigr)^{a_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Convolving each $f_j$ with a narrow centered Gaussian and adding a small
+positive constant yields smooth functions bounded above and bounded away
+from zero with bounded first and second derivatives; by dominated
+convergence it suffices to prove~\eqref{eq:bl} for such $f_j$. For
+$\tau\in[0,1]$ and $x\in\mathbb{R}$, set
+$h_j(\tau,x)=\mathbb{E}f_j(x+\sqrt{1-\tau}\,G)$ and
+$H(\tau,y)=\prod_{j=1}^m h_j(\tau,u_j\cdot y)^{a_j}$. Gaussian integration by
+parts gives $\partial_\tau h_j=-\frac{1}{2}\partial_{xx} h_j$ on $(0,1)$.
+Writing $\beta_j=(\partial_x\log h_j)(\tau,u_j\cdot y)$, a direct
+differentiation of $\log H$ yields
+\[
+ (\partial_\tau+\tfrac{1}{2}\Delta_y)H
+ =\frac{H}{2}\Bigl(\Bigl\|\sum_{j=1}^m a_j\beta_j u_j\Bigr\|^2
+   -\sum_{j=1}^m a_j\beta_j^2\Bigr)\le 0,
+\]
+because the matrix with columns $\sqrt{a_j}\,u_j$ has orthonormal rows
+and hence operator norm $1$. For $\tau\in(0,1)$, differentiating
+$\Phi(\tau)=\mathbb{E}H(\tau,\sqrt{\tau}\,G_l)$ under the expectation (justified
+by the uniform bounds on $h_j$ and its derivatives) and applying
+Gaussian integration by parts yields
+$\Phi'(\tau)=\mathbb{E}[(\partial_\tau+\frac{1}{2}\Delta_y)H(\tau,\sqrt{\tau}\,G_l)]\le 0$.
+Thus $\Phi(1)\le\Phi(0)$, which is~\eqref{eq:bl}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:master} and Proposition~\ref{prop:ball}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:master}]
+Write $c_P:=Vx\in\mathbb{R}^l$ for $x\in K$; this is the coordinate vector of
+$Pc$ in $\operatorname{im}(P)$ and does not depend on $x$.
+For each vertex $x$ of $K$, apply Lemma~\ref{lem:rounding} to obtain a
+word $s\in\{-1,1\}^n$ agreeing with $x$ on all frozen coordinates and
+satisfying $\|R(s-x)\|^2\le M$, i.e., $\|Q^{-1/2}(Vs-c_P)\|^2\le M$.
+Apply Lemma~\ref{lem:repair} to $(x,s)$ to obtain a repaired word $s'$
+assigned to the flat $L$ (with complement $S$, $m=|S|$, $k=r-\dim L$)
+and a direction $\xi\in\ker W$ with $s'_j \xi_j<0$ for every nonconstant $j$.
+This condition on $\xi$ involves only $W$ and $s'$, so we fix one direction
+$\xi=\xi(s')$ for each repaired word. It illuminates every vertex assigned to
+$s'$, because $s'$ agrees with the vertex on its frozen coordinates. A
+direction that illuminates a vertex of a face of $K$ also illuminates all
+relative interior points of this face, by convexity. So it suffices to
+illuminate the vertices, and $I(K)$ is at most the number of distinct
+repaired words $s'$ across all flats $L$.
+
+Here a \emph{flat} is a linear subspace spanned by columns of $W$. Fix a flat
+$L$ with complement $S$, $D=[n]\setminus S$, $m=|S|$,
+$k=r-\dim L$. By Lemma~\ref{lem:repair}(2)--(3), there are at most
+$\nu(m,k)$ possible original patterns $s|_S$, and each produces at most
+$\nu(m,k)$ repaired patterns $s'|_S$, while $s'|_D=s|_D$. Condition on a
+fixed pattern $s|_S$, and let $\tilde{s}_D$ be uniform random signs on
+$D$, with $\tilde{s}_j=s_j$ for $j\in S$. Since $Q\succ 0$, the characteristic function of
+$Y\sim\mathcal{N}(0,Q^{-1})$ in $\mathbb{R}^l$ is
+$\mathbb{E}[e^{iY\cdot\zeta}]=\exp(-\frac{1}{2}\|Q^{-1/2}\zeta\|^2)$. Taking
+$\zeta=V\tilde{s}-c_P=\sum_{j\in D}\tilde{s}_j v_j+(\sum_{j\in S}s_j v_j-c_P)$
+and applying Markov's inequality and Fubini's theorem yields
+\begin{align*}
+ \Pr\bigl(\|Q^{-1/2}(V\tilde{s}-c_P)\|^2\le M\bigr)
+ &\le e^{M/2}\,\mathbb{E}_{\tilde{s}_D}\exp\!\left(-\tfrac{1}{2}\|Q^{-1/2}(V\tilde{s}-c_P)\|^2\right)\\
+ &\le e^{M/2}\,\frac{\sqrt{\det Q}}{(2\pi)^{l/2}}
+   \int_{\mathbb{R}^l}\exp\!\left(-\tfrac{1}{2}y^{\mathsf T}Qy\right)
+   \prod_{j\in D}|\cos(v_j\cdot y)|\,dy,
+\end{align*}
+since the shift $\sum_{j\in S}s_j v_j-c_P$ contributes only a unit-modulus
+phase.
+
+For each $j$ with $a_j>0$, set $u_j=v_j/\sqrt{a_j}$, so
+$\sum_{a_j>0}a_j u_j u_j^{\mathsf T}=I_l$ and $\sum_{a_j>0}a_j=l$.
+Since $y^{\mathsf T}Qy=\sum_{a_j>0}a_j\theta_j(u_j\cdot y)^2$, the
+integrand factors as $\prod_{a_j>0}g_j(u_j\cdot y)^{a_j}$, where
+\[
+ g_j(w)=\exp(-\theta_j w^2/2)|\cos(\sqrt{a_j}\,w)|^{1/a_j}\quad(j\in D),
+ \qquad
+ g_j(w)=\exp(-\theta_j w^2/2)\quad(j\in S).
+\]
+Choose $\rho>0$ large enough that $\rho^2\theta_j\ge 1$ for every $j$ with
+$a_j>0$. Changing variables $y=\rho\eta$ and inserting
+$\exp(-\|\eta\|^2/2)\prod_{a_j>0}\exp(a_j(u_j\cdot\eta)^2/2)=1$ gives
+\[
+ \frac{1}{(2\pi)^{l/2}}\int_{\mathbb{R}^l}\prod_{a_j>0}g_j(u_j\cdot y)^{a_j}\,dy
+ =\rho^l\,\mathbb{E}_{G_l}\prod_{a_j>0}\bigl(e^{(u_j\cdot G_l)^2/2}g_j(\rho\,u_j\cdot G_l)\bigr)^{a_j}.
+\]
+Because $\rho^2\theta_j\ge 1$, each function $f_j(w)=e^{w^2/2}g_j(\rho w)$ is
+continuous with $0\le f_j(w)\le 1$. Lemma~\ref{lem:bl} bounds the
+expectation by $\prod_{a_j>0}(\mathbb{E}f_j(G))^{a_j}$. For each $j$
+with $a_j>0$, substituting $w=\omega/(\rho\sqrt{\theta_j})$ gives
+\[
+ \mathbb{E}f_j(G)
+ =\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}g_j(\rho w)\,dw
+ =\frac{1}{\rho\sqrt{\theta_j}}\cdot\frac{1}{\sqrt{2\pi}}
+  \int_{-\infty}^{\infty}e^{-\omega^2/2}\,
+  \begin{cases}|\cos(\sqrt{a_j/\theta_j}\,\omega)|^{1/a_j},&j\in D,\\ 1,&j\in S\end{cases}
+  \,d\omega.
+\]
+The factors $\rho^{-a_j}$ multiply to $\rho^{-l}$, canceling $\rho^l$. Hence the
+number $N_L$ of repaired words assigned to $L$ satisfies
+\begin{equation}\label{eq:NL}
+ \frac{N_L}{2^n}
+ \le 2^{-m}\nu(m,k)^2\,e^{M/2}\sqrt{\det Q}
+ \left(\prod_{a_j>0}\theta_j^{-a_j/2}\right)
+ \prod_{j\in D,\,a_j>0} B_j^{a_j}.
+\end{equation}
+
+We now bound the sum over all flats $L$ by means of a random set of columns.
+Draw
+the random $l$-element subset $T\subseteq[n]$ ($\operatorname{rank} W_T=l$
+almost surely) with marginals $b_j$. Fix probabilities $p_j\in(0,1)$ for
+each $j$ with $b_j>0$. Conditionally independently given $T$, form a
+random subset $R_{\mathrm{samp}}\subseteq[n]$ by:
+\begin{itemize}
+\item retaining each $j\in T$ with probability $1-p_j$ (dropping it with
+probability $p_j$),
+\item including each $j\notin T$ with probability $q$ (excluding it with
+probability $1-q$).
+\end{itemize}
+Put $\widehat{L}=\operatorname{span}\{w_j : j\in R_{\mathrm{samp}}\}$.
+For any fixed flat $L$ (including $L=\mathbb{R}^r$, $S=\emptyset$,
+$m=k=0$), let $h=|T\cap S|$. Almost surely, the $r-t-h$ columns in
+$T\setminus S$ are linearly independent and lie in $L$ ($\dim L=r-k$),
+so $t+h-k\ge 0$, and there exists a fixed subset $J_T\subseteq D\setminus T$
+of size $t+h-k$ such that $(T\setminus S)\cup J_T$ is a basis of $L$.
+The event that $R_{\mathrm{samp}}$ drops all $j\in T\cap S$, retains all
+$j\in T\setminus S$, excludes all $j\in S\setminus T$, and includes all
+$j\in J_T$ implies $\widehat{L}=L$ and has conditional probability
+\[
+ \Bigl(\prod_{j\in T\cap S}p_j\Bigr)\Bigl(\prod_{j\in T\setminus S}(1-p_j)\Bigr)
+ (1-q)^{m-h}q^{t+h-k}
+ =q^{t-k}(1-q)^m
+  \prod_{j\in T\cap S}\left(\frac{p_j q}{1-q}\right)
+  \prod_{j\in T\setminus S}(1-p_j).
+\]
+Averaging over $T$ and applying Jensen's inequality
+$\mathbb{E}e^X\ge e^{\mathbb{E}X}$, with $X$ the logarithm of this conditional
+probability, gives
+\begin{equation}\label{eq:PL}
+ P_L:=\Pr(\widehat{L}=L)
+ \ge q^{t-k}(1-q)^m
+ \prod_{j\in S,\,b_j>0}\left(\frac{p_j q}{1-q}\right)^{b_j}
+ \prod_{j\in D,\,b_j>0}(1-p_j)^{b_j}.
+\end{equation}
+The events $\{\widehat{L}=L\}$ are pairwise disjoint over all flats $L$,
+so $\sum_L P_L\le 1$.
+
+Because $q=z^2$, we have
+$\nu(m,k)=\sum_{i=0}^k\binom{m}{i}\le z^{-k}\sum_{i=0}^m\binom{m}{i}z^i=z^{-k}(1+z)^m$,
+whence $2^{-m}\nu(m,k)^2/(q^{t-k}(1-q)^m)\le q^{-t}C_z^m$ with
+$C_z=(1+z)^2/(2(1-z^2))=(1+z)/(2(1-z))$. Dividing~\eqref{eq:NL}
+by~\eqref{eq:PL} gives, for every flat $L$,
+\[
+ \frac{N_L}{2^n P_L}
+ \le e^{M/2}q^{-t}\sqrt{\det Q}
+ \left(\prod_{a_j>0}\theta_j^{-a_j/2}\right)
+ \prod_{j=1}^n\max\left\{
+   \frac{B_j^{a_j}}{(1-p_j)^{b_j}},\;
+   \frac{C_z(1-q)^{b_j}}{(p_j q)^{b_j}}
+ \right\}
+\]
+(interpreting $(1-p_j)^0=((1-q)/(p_j q))^0=1$ when $b_j=0$). For each $j$
+with $b_j>0$, choosing $p_j\in(0,1)$ to equalize the two terms inside the
+maximum yields $(B_j^{a_j/b_j}+(1-q)C_z^{1/b_j}/q)^{b_j}$. Summing
+$N_L/2^n\le P_L\cdot\max_{L'}(N_{L'}/(2^n P_{L'}))$ against
+$\sum_L P_L\le 1$ proves~\eqref{eq:master-general}.
+
+To obtain~\eqref{eq:master-det}, sample an $l$-element subset $T$ of
+column indices with probability $(\det V_T)^2$. By Cauchy--Binet these
+weights sum to $\det(VV^{\mathsf T})=1$, and every subset with
+$\det V_T\ne 0$ satisfies $\operatorname{rank} V_T=l$, hence also
+$\operatorname{rank} W_T=l$. By the matrix determinant lemma, the
+probability that $j\notin T$ is $\det(I_l-v_j v_j^{\mathsf T})=1-a_j$,
+so $b_j=a_j$. Since $z\le 1/3$ implies $C_z\le 1$, columns with $a_j=0$
+contribute $\max(1,C_z)=1$, giving~\eqref{eq:master-det}.
+\end{proof}
+
+\begin{lemma}[Cosine moment bounds]\label{lem:cos}
+Let $a>0$, $\sigma>0$, and $G\sim\mathcal{N}(0,1)$, and write
+$\Theta(u)=\sum_{k\in\mathbb{Z}}\exp(-uk^2)$. Then
+\begin{equation}\label{eq:cos-quad}
+ \mathbb{E}|\cos(\sqrt{a}\,G/\sigma)|^{1/a}
+ \le \frac{\sigma}{\sqrt{1+\sigma^2}}\,
+     \Theta\!\left(\frac{\pi^2\sigma^2}{2a(1+\sigma^2)}\right),
+\end{equation}
+and with a quartic correction,
+\begin{equation}\label{eq:cos-quartic}
+ \mathbb{E}|\cos(\sqrt{a}\,G/\sigma)|^{1/a}
+ \le \frac{\sigma}{\sqrt{1+\sigma^2}}
+ \left[
+   1-\frac{a}{4(1+\sigma^2)^2}+\frac{105a^2}{288(1+\sigma^2)^4}
+   +2\sum_{k=1}^{\infty}\exp\!\left(-\frac{\pi^2\sigma^2 k^2}{2a(1+\sigma^2)}\right)
+ \right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrating $\tan x\ge x$ on $[0,\pi/2)$ gives $\cos x\le\exp(-x^2/2)$
+for $|x|<\pi/2$; using $\tan x\ge x+x^3/3$ (from
+$(\tan x-x-x^3/3)'=\tan^2 x-x^2\ge 0$) gives
+$\cos x\le\exp(-x^2/2-x^4/12)$ on $(-\pi/2,\pi/2)$. Shifting
+$x=\sqrt{a}\,G/\sigma$ by the nearest multiple $k\pi$ of $\pi$ and
+bounding the indicator of each interval by $1$ yields
+\[
+ |\cos(\sqrt{a}\,G/\sigma)|^{1/a}
+ \le \exp\!\left(-\frac{G^2}{2\sigma^2}-\frac{a G^4}{12\sigma^4}\right)
+   +\sum_{k\ne 0}\exp\!\left(-\frac{(G/\sigma-k\pi/\sqrt{a})^2}{2}\right).
+\]
+Completing the square against the standard Gaussian density
+$(2\pi)^{-1/2}\exp(-G^2/2)$ gives, for every $k\in\mathbb{Z}$,
+\[
+ \mathbb{E}\exp\!\left(-\frac{(G/\sigma-k\pi/\sqrt{a})^2}{2}\right)
+ =\frac{\sigma}{\sqrt{1+\sigma^2}}
+  \exp\!\left(-\frac{\pi^2\sigma^2 k^2}{2a(1+\sigma^2)}\right).
+\]
+Dropping the quartic term $-aG^4/(12\sigma^4)$ gives~\eqref{eq:cos-quad}.
+Keeping it and using $e^{-u}\le 1-u+u^2/2$ for $u\ge 0$ against the
+tilted Gaussian $G\sim\mathcal{N}(0,\sigma^2/(1+\sigma^2))$ (which has
+fourth moment $3\sigma^4/(1+\sigma^2)^2$ and eighth moment
+$105\sigma^8/(1+\sigma^2)^4$) gives~\eqref{eq:cos-quartic}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ball}]
+For the sufficient ball condition, every unit vector $u\in\mathbb{R}^r$
+gives support value
+$h_Z(u)=\sum_{j=1}^n|u\cdot w_j|\ge\delta^{-1}\sum_{j=1}^n(u\cdot w_j)^2=1/\delta$,
+so $Z=W[-1,1]^n$ contains the closed ball of radius $1/\delta$ around
+$0$. Whenever $s\in\{-1,1\}^n$ satisfies $Ws\in\operatorname{int}(Z)$,
+scaling $Ws$ slightly outward along its ray inside $Z$ and pulling back
+gives $y\in(-1,1)^n$ with $Wy=Ws$ (taking $y=0$ if $Ws=0$); then
+$\xi=y-s\in\ker W$ satisfies $s_j \xi_j=s_j y_j-1<0$ for all $j$.
+
+At each vertex $x$ of $K$, Lemma~\ref{lem:rounding} with $P=I_r$,
+$\theta_j=\sigma^2=\delta^2$, and $\gamma_j=1$ gives a word $s$ agreeing
+with $x$ on all frozen coordinates and satisfying
+$\|Ws-c\|^2\le M_{\mathrm{proj}}\le r\delta^2$ (since $M\le M_{\mathrm{ind}}\le r$).
+By the ball hypothesis, $Ws\in\operatorname{int}(Z)$, so no repair is
+needed ($S=\emptyset$, $m=k=0$, $\nu(0,0)=1$). Applying~\eqref{eq:NL} for
+the single flat $L=\mathbb{R}^r$ with $\theta_j=\delta^2$ and
+Lemma~\ref{lem:cos}~\eqref{eq:cos-quad} yields
+\[
+ \frac{I(K)}{2^d}
+ \le \left(2\sqrt{e}\,\frac{\delta}{\sqrt{1+\delta^2}}\,
+     \Theta\!\left(\frac{\pi^2}{2(1+\delta^2)}\right)\right)^r.
+\]
+The base increases with $\delta$. At $\delta=3/10$, using $\pi>3.14$ we
+have $\pi^2/(2\cdot 1.09)>9/2$; since $e^{9/2}>80$ and $k^2\ge k$ for
+$k\ge 1$, $\Theta(9/2)<1+2/(80-1)=81/79$. With $\sqrt{e}<5/3$ and
+$\sqrt{1.09}>1.04$, the base is at most
+$2\cdot(5/3)\cdot(0.3/1.04)\cdot(81/79)<1$, so $I(K)<2^d$.
+\end{proof}
+
+\section{Explicit regimes: Proofs of Theorems~\ref{thm:uniform} and~\ref{thm:exceptional}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Apply~\eqref{eq:master-det} with $P=I_r$ ($t=0$, $l=r$), $\gamma_j=1$,
+$\theta_j=\sigma^2$ with $\sigma=3/10$, and $z=1/15$ ($q=1/225$,
+$C_z=4/7$). Put $A=(13/50)^2=169/2500=0.0676$. By~\eqref{eq:Mindep},
+$M\le rA/\sigma^2$, and $\sqrt{\det Q}=\sigma^r$ cancels
+$\prod_{a_j>0}\sigma^{-a_j}$.
+
+For any $a\in(0,A]$, Lemma~\ref{lem:cos}~\eqref{eq:cos-quartic} applies.
+Using $\pi>3.14$ and $a\le A$, the tail exponent satisfies
+$\pi^2\sigma^2/(2a(1+\sigma^2))>6$. Since $e^6>402$ (by the exponential
+series through degree $14$) and $k^2\ge k$ for $k\ge 1$, the noncentral
+sum is bounded by $2\sum_{k\ge 1}e^{-6k}<2/401<0.005$. Also
+$\sigma/\sqrt{1+\sigma^2}=3/\sqrt{109}<0.2874$ and
+\[
+ \frac{1}{4(1.09)^2}-\frac{105A}{288(1.09)^4}>0.19,
+\]
+so we may set $B_j=0.2874(1.005-0.19 a_j)$.
+
+For $E_j=(1-q)C_z^{1/a_j}/q<225(4/7)^{1/a_j}$, the ratio
+$(4/7)^{1/a}/a$ is increasing on $(0,A]$ because $\log(7/4)>A$. Using
+$(7/4)^{14}>2525$, $1/A-14=2500/169-14>0.79$, and the first three terms
+of $\log(7/4)=2\operatorname{artanh}(3/11)>0.559$, the degree-three
+Taylor sum of $\exp(0.79\cdot 0.559)$ exceeds $1.55$, so
+$(7/4)^{1/A}>2525\cdot 1.55>225/0.0575$. Thus $E_j\le 0.0575\,a_j/A$.
+
+The resulting affine bound
+$B_j+E_j\le 0.2874(1.005-0.19 a_j)+0.0575\,a_j/A$ increases with $a_j$,
+and at $a_j=A$ it is below $0.343$. Finally,
+$A/(2\sigma^2)=169/450<0.376$, and the exponential series through degree four
+plus its degree-five term times the geometric tail factor $1/(1-0.376/6)$
+gives $\exp(0.376)<1.457$. Since
+$\sum a_j=r$, \eqref{eq:master-det} yields
+\[
+ \frac{I(K)}{2^d}
+ =2^r\frac{I(K)}{2^n}
+ <(2\cdot 1.457\cdot 0.343)^r
+ <1,
+\]
+proving Theorem~\ref{thm:uniform}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exceptional}]
+Note that $\delta>0$ since $\sum_{j=1}^n a_j=r-t\ge 1$.
+Apply~\eqref{eq:master-det} with $\gamma_j=1$ and $\theta_j=\sigma^2=\delta^2$,
+so $M\le (r-t)\delta^2/\sigma^2=r-t$, $\sqrt{\det Q}=\sigma^{r-t}$
+cancels $\prod_{a_j>0}\sigma^{-a_j}$, and $\sum a_j=r-t$. If $B>0$
+satisfies $B_j\le B$ for all $a_j>0$ and $p\in(0,1)$ satisfies
+\begin{equation}\label{eq:unif-p}
+ C_z\left(\frac{(1-p)(1-q)}{Bpq}\right)^{\delta^2}\le 1
+ \qquad\text{and}\qquad
+ \frac{(1-p)(1-q)}{Bpq}\ge 1,
+\end{equation}
+then for every $a_j\in(0,\delta^2]$ we have
+$E_j/p=((1-q)C_z^{1/a_j})/(pq)\le B/(1-p)$ by the two inequalities
+of~\eqref{eq:unif-p}: since the ratio $(1-p)(1-q)/(Bpq)$ is at least $1$, its
+$a_j$th power is at most its $\delta^2$th power, and thus
+$C_z((1-p)(1-q)/(Bpq))^{a_j}\le 1$.
+Since $B_j+E_j=\min_{p'\in(0,1)}\max(B_j/(1-p'),E_j/p')$, this gives
+$B_j+E_j\le B/(1-p)$ for every $a_j>0$. Hence~\eqref{eq:master-det}
+implies
+\begin{equation}\label{eq:exc-prod}
+ \frac{I(K)}{2^d}
+ \le \left(\frac{2\sqrt{e}\,B}{1-p}\right)^{r-t}
+     \left(\frac{2}{q}\right)^t.
+\end{equation}
+In all three regimes below the first base $2\sqrt{e}\,B/(1-p)$ is less than
+$1$. Since $r-t\ge 1$, this already gives $I(K)<2^d$ when $t=0$, and for
+$t\ge 1$ we use the lower bound for $r-t$ in terms of $t$.
+
+We use $\pi>3.14$, $\sqrt{e}<1.6488$ (since $e<2.7183<1.6488^2$),
+$\Theta(u)<81/79$ for $u\ge 9/2$ (as in Proposition~\ref{prop:ball}),
+and $\Theta(u)<61/60$ for $u\ge 4.8$ (since $e^4>2.718^4>54.57$ and
+$e^{0.8}>1+0.8+0.32+0.0853+0.0170=2.2223$, so $e^{4.8}>121$ and
+$1+2/(121-1)=61/60$). With $\sigma=\delta$, Lemma~\ref{lem:cos}~\eqref{eq:cos-quad} bounds the cosine
+moment by $(\delta/\sqrt{1+\delta^2})\,\Theta(\pi^2\delta^2/(2a_j(1+\delta^2)))$.
+For fixed $\delta$ this increases with $a_j\le\delta^2$, so we first put
+$a_j=\delta^2$. The result $(\delta/\sqrt{1+\delta^2})\,\Theta(\pi^2/(2(1+\delta^2)))$
+increases with $\delta$, so its value at the upper bound for $\delta$ is a
+valid uniform $B$.
+\begin{enumerate}
+\item \emph{$t\le r/9$ and $\delta\le 1/6$.}
+Take $z=2/9$, $q=4/81$, $C_z=11/14$, $p=2/25=0.08$. The argument of
+$\Theta$ at $a_j=\delta^2$ is at least $18\pi^2/37>4.79>9/2$, and
+$\delta/\sqrt{1+\delta^2}\le 1/\sqrt{37}<0.1644$, so
+$B=0.17>0.1644\cdot(81/79)$ is admissible. Then
+$(1-p)(1-q)/(Bpq)=0.92\cdot 77/0.0544<1303$, whereas
+$(14/11)^{1/\delta^2}\ge(14/11)^{36}>(5/4)^{36}=(625/256)^9>2.44^9>2989>1303$,
+verifying~\eqref{eq:unif-p}. In~\eqref{eq:exc-prod},
+$2\sqrt{e}\,B/(1-p)<2(1.65)(0.17)/0.92<0.61$ and $2/q=40.5$. Since
+$r-t\ge 8t$ and $0.61^8\cdot 40.5<0.0192\cdot 40.5=0.7776<1$, we get
+$I(K)<2^d$.
+
+\item \emph{$t\le r/5$ and $\delta\le 1/8$.}
+Take $z=7/25$, $q=49/625=0.0784$, $C_z=8/9$, $p=11/200=0.055$. The argument
+of $\Theta$ at $a_j=\delta^2$ is at least $32\pi^2/65>4.85>4.8$, and
+$\delta/\sqrt{1+\delta^2}\le 1/\sqrt{65}<0.12404$, so
+$B=0.1262>0.12404\cdot(61/60)$ is admissible. Then
+$(1-p)(1-q)/(Bpq)=0.945\cdot 0.9216/(0.1262\cdot 0.055\cdot 0.0784)<1601$,
+whereas $(9/8)^{1/\delta^2}\ge(9/8)^{64}>1.6018^{16}>2.565^8>6.579^4>43.28^2>1873>1601$,
+verifying~\eqref{eq:unif-p}. In~\eqref{eq:exc-prod},
+$2\sqrt{e}\,B/(1-p)<2(1.6488)(0.1262)/0.945<0.441$ and
+$2/q=1250/49<25.52$. Since $r-t\ge 4t$ and
+$0.441^4\cdot 25.52<0.03783\cdot 25.52<0.966<1$, we get $I(K)<2^d$.
+
+\item \emph{$t\le r/3$ and $\delta\le 1/17$.}
+Take $z=3/10$, $q=9/100$, $C_z=13/14$, $p=1/50=0.02$. The argument of
+$\Theta$ at $a_j=\delta^2$ is at least $289\pi^2/580>4.91>4.8$, and
+$\delta/\sqrt{1+\delta^2}\le 1/\sqrt{290}<0.05873$, so
+$B=0.0598>0.05873\cdot(61/60)$ is admissible. Then
+$(1-p)(1-q)/(Bpq)=0.98\cdot 0.91/(0.0598\cdot 0.02\cdot 0.09)<8286$,
+whereas $(14/13)^{1/\delta^2}\ge(14/13)^{289}>(14/13)^{256}>2.9^{16}>65536>8286$,
+verifying~\eqref{eq:unif-p}. In~\eqref{eq:exc-prod},
+$2\sqrt{e}\,B/(1-p)<2(1.6488)(0.0598)/0.98<0.202$ and $2/q=200/9$.
+Since $r-t\ge 2t$ and $0.202^2\cdot(200/9)=0.040804\cdot(200/9)<0.907<1$,
+we get $I(K)<2^d$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Nested spectral versus independent-set rounding}\label{sec:example}
+
+We conclude by showing that the nested least-eigenvalue cost $M$ in
+Theorem~\ref{thm:master} can strictly improve upon the independent-set
+cost $M_{\mathrm{ind}}$ of~\eqref{eq:Mindep} when large
+columns are nearly parallel. The comparison is made at fixed uniform weights
+$\theta_j$; it does not say that $M_{\mathrm{ind}}$ fails for every admissible
+choice of the $\theta_j$. For example, with $\theta_j=0.3$ on the first group
+of columns in Proposition~\ref{prop:example} and $\theta_j=0.02$ on the second,
+$M_{\mathrm{ind}}$ also suffices near the matrix $W_0$ of that proposition,
+and in codimension two the conjecture is known for every
+$W$ by \cite{G}. The example shows that the choice between $M$ and
+$M_{\mathrm{ind}}$ can decide the outcome at given parameters.
+
+\begin{proposition}[Codimension-two perturbation family]\label{prop:example}
+Take $r=2$, $n=213$, $P=I_2$, and let $W_0\in\mathbb{R}^{2\times 213}$
+have its first $13$ columns equal to $(1/\sqrt{13},0)^{\mathsf T}$ and
+its remaining $200$ columns equal to $(0,1/\sqrt{200})^{\mathsf T}$.
+Fix parameters $\gamma_j=1$, $\theta_j=\sigma^2$ with $\sigma=3/10$,
+$z=1/15$, and the uniform cosine bound $B_j=3/10$. Then there exist
+arbitrarily small perturbations $W$ of $W_0$ with orthonormal rows whose
+first two columns are linearly independent. For every sufficiently small
+such perturbation $W$ and every $c\in\mathbb{R}^2$ such that
+$K=\{x\in[-1,1]^{213} : Wx=c\}$ meets $(-1,1)^{213}$, the nested
+spectral bound~\eqref{eq:master-det} proves $I(K)<2^{211}$, whereas
+replacing $M$ by $M_{\mathrm{ind}}$ in~\eqref{eq:master-det} at the
+same parameters yields a bound strictly greater than $2^{-2}$.
+\end{proposition}
+
+\begin{proof}
+Adding a small nonzero second entry to the first column of $W_0$ and
+orthonormalizing the two rows produces arbitrarily small perturbations
+$W$ with $WW^{\mathsf T}=I_2$ and linearly independent first two columns.
+With $\theta_j=\sigma^2=0.09$ and $\gamma_j=1$, we have
+$R=\sigma^{-1}W$ and $\sigma^2 M=\max_{(j_1,j_2)}(\|w_{j_1}\|^2+\lambda_W(\{j_1,j_2\}))$,
+where $\lambda_W(F)$ is the least eigenvalue of the Gram matrix of
+$\{w_j:j\in F\}$.
+
+At $W_0$, every column has $\|w_{j_1}\|^2\le 1/13$. For any pair
+$(j_1,j_2)$, $\lambda_{W_0}(\{j_1,j_2\})=0$ if both columns lie in the
+same group, and $\lambda_{W_0}(\{j_1,j_2\})=\min(1/13,1/200)=1/200$ if
+they lie in different groups. Hence
+$\sigma^2 M(W_0)\le 1/13+1/200=213/2600<0.082<0.083$. By the continuity
+statement in Lemma~\ref{lem:rounding}, $\sigma^2 M(W)<0.083$ throughout
+a neighborhood of $W_0$. In contrast, along the perturbed matrices with
+independent first two columns, both have squared norm converging to
+$1/13$, so $\sigma^2 M_{\mathrm{ind}}(W)>0.15$ near $W_0$.
+
+At $W_0$, Lemma~\ref{lem:cos}~\eqref{eq:cos-quad} gives an argument
+of $\Theta$ of at least $\pi^2(0.09)(13)/(2\cdot 1.09)>5$ for both groups, so
+$\Theta<1+2/(e^5-1)<1+2/140$, and $\sigma/\sqrt{1+\sigma^2}<0.288$,
+giving product $<0.293<0.30$. By continuity of
+$a\mapsto\mathbb{E}|\cos(\sqrt{a}\,G/\sigma)|^{1/a}$, the bound
+$B_j=0.30$ remains valid for every column in a neighborhood of $W_0$.
+
+With $z=1/15$, $q=1/225$, $(1-q)/q=224$, and $C_z=4/7$, at $W_0$ the
+terms $E_j=224(4/7)^{1/a_j}$ equal $224(4/7)^{13}\in(0.15,0.16)$ in the
+first group and $224(4/7)^{200}<0.001$ in the second group. Both bounds
+persist in a neighborhood of $W_0$, while the sum of $a_j$ over each
+group tends to $1$. Therefore, near $W_0$, the right-hand side
+of~\eqref{eq:master-det} multiplied by $2^2=4$ is strictly below
+\[
+ 4\exp\!\left(\frac{0.083}{0.18}\right)\cdot(0.30+0.16)\cdot(0.30+0.001)
+ =4\exp\!\left(\frac{83}{180}\right)\cdot 0.46\cdot 0.301<1,
+\]
+proving $I(K)<2^{211}$. With $M_{\mathrm{ind}}$ in place of $M$ at the
+same parameters and $B_j=0.30$, the corresponding expression is strictly
+above
+\[
+ 4\exp\!\left(\frac{0.15}{0.18}\right)\cdot 0.45\cdot 0.30
+ =4\exp\!\left(\frac{5}{6}\right)\cdot 0.135>1.
+\]
+(Indeed $\exp(83/180)<1.59$ and $4(1.59)(0.46)(0.301)<0.89<1$, while
+$\exp(5/6)>1+5/6+25/72>2.18$ and $4(2.18)(0.135)>1.17>1$.)
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AHZ} D. Aiger, S. Har-Peled and G. \v{Z}u\v{z}i\'c, \emph{Hadwiger's covering
+conjecture in three dimensions}, arXiv:2611.32334 (2026).
+\bibitem{Ba} K. Ball, \emph{Volumes of sections of cubes and related problems},
+in: Geometric Aspects of Functional Analysis (1987--88), Lecture Notes in Math. \textbf{1376}, Springer, 1989, 251--260.
+\bibitem{BCCT} J. Bennett, A. Carbery, M. Christ and T. Tao, \emph{The Brascamp--Lieb inequalities:
+finiteness, structure and extremals}, Geom. Funct. Anal. \textbf{17} (2008), no.~5, 1343--1415.
+\bibitem{Bo} V. G. Boltyanski, \emph{The problem of illuminating the boundary of a convex body},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 77--84 (in Russian).
+\bibitem{BL} H. J. Brascamp and E. H. Lieb, \emph{Best constants in Young's inequality, its converse,
+and its generalization to more than three functions}, Adv. Math. \textbf{20} (1976), 151--173.
+\bibitem{CLL} E. A. Carlen, E. H. Lieb and M. Loss, \emph{A sharp analog of Young's inequality on $S^N$
+and related entropy inequalities}, J. Geom. Anal. \textbf{14} (2004), no.~3, 487--520.
+\bibitem{G} D. Goel, \emph{Every $d$-dimensional polytope with at most $d+2$ facet directions
+satisfies Hadwiger's (1957) illumination conjecture}, preprint (2026),
+\href{https://doi.org/10.5281/zenodo.25733973}{doi:10.5281/zenodo.25733973}.
+\bibitem{GM} I. Ts. Gohberg and A. S. Markus, \emph{A problem on covering of convex figures by similar figures},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 87--90 (in Russian).
+\bibitem{Go} Y. Gorodzha, \emph{Fractional illumination and the optimal exponential rate in
+Hadwiger's covering conjecture}, arXiv:2609.23913v1 (2026).
+\bibitem{H} H. Hadwiger, \emph{Ungel\"oste Probleme, Nr. 20}, Elem. Math. \textbf{12} (1957), 121.
+\bibitem{Iv} I. Ivanov, \emph{Illuminating primitive polytopes}, arXiv:2607.08944 (2026).
+\bibitem{Ko} S. Korsky, \emph{Illuminating convex bodies with $O(d2^d)$ directions}, Hexagon 2612.07713v1 (2026).
+\bibitem{L} F. W. Levi, \emph{\"Uberdeckung eines Eibereiches durch Parallelverschiebung seines offenen Kerns},
+Arch. Math. (Basel) \textbf{6} (1955), 369--370.
+\end{thebibliography}
+
+\end{document}
